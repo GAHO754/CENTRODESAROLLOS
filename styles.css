@@ -1,0 +1,156 @@
+:root{
+  --bg:#0f0f10; --elev:#16171a; --card:#17181c;
+  --text:#e8e8ea; --muted:#a6a7ad; --brand:#8b5cf6; /* violeta */
+  --ok:#22c55e; --ring:#2a2b31; --border:#23242a;
+  --shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.02);
+  --radius: 22px;
+}
+
+[data-theme="light"]{
+  --bg:#f6f7fb; --elev:#ffffff; --card:#ffffff;
+  --text:#17181c; --muted:#5b5e66; --brand:#7c3aed;
+  --ok:#16a34a; --ring:#e9e9ef; --border:#e9e9ef;
+  --shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(139,92,246,.25), transparent 60%),
+              radial-gradient(1000px 600px at 110% 10%, rgba(139,92,246,.18), transparent 60%),
+              var(--bg);
+  color:var(--text);
+}
+
+.topbar{
+  position:sticky; top:0; z-index:2; backdrop-filter: blur(6px);
+  background: color-mix(in oklab, var(--bg), transparent 45%);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:14px 18px;
+}
+
+.brand{display:flex; align-items:center; gap:10px}
+.brand .logo{
+  background:linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand), #000 20%));
+  color:white; width:36px; height:36px; display:grid; place-items:center;
+  border-radius:12px; box-shadow:var(--shadow); font-weight:700;
+}
+.brand h1{font:700 18px/1 Montserrat,Inter,sans-serif; letter-spacing:.3px; margin:0}
+
+.actions{display:flex; align-items:center; gap:10px}
+.search{position:relative}
+.search input{
+  appearance:none; border:1px solid var(--border); background:var(--elev); color:var(--text);
+  padding:10px 12px; border-radius:12px; min-width:240px; outline:none;
+  box-shadow:var(--shadow);
+}
+.search input::placeholder{color:var(--muted)}
+
+.icon-btn{
+  border:1px solid var(--border); background:var(--elev); color:var(--text);
+  border-radius:12px; padding:10px 12px; cursor:pointer; box-shadow:var(--shadow)
+}
+.icon-btn:hover{outline:2px solid var(--ring)}
+
+.btn{
+  background: linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand), #000 18%));
+  color:#fff; border:none; border-radius:12px; padding:10px 14px; cursor:pointer;
+  box-shadow:var(--shadow); font-weight:600; letter-spacing:.2px;
+}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+.btn-outline{
+  background:transparent; color:var(--text);
+  border:1px solid var(--border); border-radius:12px; padding:10px 14px; cursor:pointer;
+}
+
+.wrap{max-width:1200px; margin:22px auto; padding:0 18px}
+.grid{
+  display:grid; gap:18px;
+  grid-template-columns: repeat( auto-fill, minmax(260px, 1fr) );
+}
+
+.card{
+  perspective: 1100px; outline:none;
+}
+.card-inner{
+  position:relative; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  border-radius: var(--radius); min-height: 200px;
+}
+.card:focus .card-inner,
+.card:hover .card-inner,
+.card.flipped .card-inner{ transform: rotateY(180deg) }
+
+.card-face{
+  position:absolute; inset:0; padding:18px; border-radius:var(--radius);
+  border:1px solid var(--border); box-shadow: var(--shadow); display:flex; flex-direction:column; gap:12px;
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(139,92,246,.12), transparent 40%),
+    var(--card);
+  backface-visibility: hidden;
+}
+.card-front .card-header{display:flex; align-items:center; gap:10px}
+.card-icon{
+  width:36px; height:36px; display:grid; place-items:center; border-radius:12px;
+  background: color-mix(in oklab, var(--brand), #000 15%); color:#fff; font-weight:700;
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--brand), #000 25%);
+}
+.card-title{margin:0; font:700 16px/1.2 Montserrat, Inter, sans-serif}
+.card-desc{margin:0; color:var(--muted); font-size:14px}
+.card-hint{margin-top:auto; font-size:12px; color:var(--muted)}
+
+.card-back{ transform: rotateY(180deg); }
+.back-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.chip{
+  font:600 12px/1 Inter, sans-serif; color:#fff; background: linear-gradient(135deg, var(--ok), color-mix(in oklab, var(--ok), #000 15%));
+  padding:6px 10px; border-radius:999px; box-shadow:var(--shadow)
+}
+.back-actions{display:flex; gap:10px; margin-top:auto}
+.btn.primary{background:linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand), #000 22%)); text-decoration:none}
+
+.dialog{
+  border:none; padding:0; background:transparent;
+}
+.dialog::backdrop{background:rgba(0,0,0,.35); backdrop-filter: blur(2px)}
+.dialog-card{
+  width:min(520px, 92vw); background:var(--elev); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow);
+  padding:18px; display:flex; flex-direction:column; gap:14px;
+}
+.dialog-card h2{margin:0 0 4px}
+.field{display:flex; flex-direction:column; gap:6px}
+.field input{
+  padding:12px 12px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text);
+}
+.dialog-actions{display:flex; justify-content:flex-end; gap:10px}
+
+.card-icon{
+  width:36px; height:36px; display:grid; place-items:center; border-radius:12px;
+  background: color-mix(in oklab, var(--brand), #000 15%);
+  color:#fff; font-weight:700; font-size:18px;
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--brand), #000 25%);
+  overflow:hidden;
+}
+.card-icon img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+
+/*ESTILOS DE LOGOTIPO PAGINA PRINICAL ALADO DE CENTRO DE DESAROLLOS */
+.brand .logo {
+  background:linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand), #000 20%));
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  overflow: hidden; /* Importante para que la imagen no se salga */
+}
+
+.brand .logo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}

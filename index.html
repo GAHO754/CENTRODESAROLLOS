@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Centro de Desarrollos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons8-hosting-32.png">
+</head>
+<body>
+  <header class="topbar">
+   <div class="brand">
+  <div class="logo">
+    <img src="aaaaa.png" alt="Logo Empresa">
+  </div>
+  <h1>Centro de Desarrollos</h1>
+</div>
+
+
+    <div class="actions">
+      <label class="search">
+        <input id="searchInput" type="search" placeholder="Buscar proyectos..." />
+      </label>
+      <button id="themeToggle" class="icon-btn" title="Cambiar tema" aria-label="Cambiar tema">🌓</button>
+      <button id="addCardBtn" class="btn">+ Agregar</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </main>
+
+  <!-- Modal agregar/editar -->
+  <dialog id="cardDialog" class="dialog">
+    <form method="dialog" id="cardForm" class="dialog-card">
+      <h2 id="dialogTitle">Nuevo apartado</h2>
+      
+      <div class="field">
+        <label for="titulo">Título</label>
+        <input id="titulo" name="titulo" type="text" required maxlength="60" placeholder="Ej. Crear facturas" />
+      </div>
+
+      <div class="field">
+        <label for="descripcion">Descripción (opcional)</label>
+        <input id="descripcion" name="descripcion" type="text" maxlength="120" placeholder="Breve detalle del apartado" />
+      </div>
+
+      <div class="field">
+        <label for="url">URL</label>
+        <input id="url" name="url" type="url" required placeholder="https://tusitio.com/app" />
+      </div>
+
+      <div class="field">
+        <label for="icono">Icono / Logo (URL o emoji)</label>
+        <input id="icono" name="icono" type="text" placeholder="https://.../logo.png o 👑" />
+      </div>
+
+      <div class="dialog-actions">
+        <button class="btn-outline" value="cancel">Cancelar</button>
+        <button class="btn" id="saveCardBtn" value="default">Guardar</button>
+      </div>
+      <input type="hidden" id="editIndex" />
+    </form>
+  </dialog>
+
+  <!-- Template tarjeta -->
+  <template id="cardTemplate">
+    <article class="card" tabindex="0">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="card-header">
+            <div class="card-icon"></div>
+            <h3 class="card-title"></h3>
+          </div>
+          <p class="card-desc"></p>
+          <div class="card-hint">Toca o pasa el mouse</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="back-top">
+            <h4 class="card-title"></h4>
+            <span class="chip">Listo</span>
+          </div>
+          <p class="card-desc"></p>
+          <div class="back-actions">
+            <a class="btn primary" target="_blank" rel="noopener">Ingresar</a>
+            <button class="icon-btn edit" title="Editar" aria-label="Editar">✎</button>
+            <button class="icon-btn delete" title="Eliminar" aria-label="Eliminar">🗑</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+  <script src="favicon-theme.js"></script>
+</body>
+</html>
